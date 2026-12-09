@@ -866,6 +866,9 @@
 
     const loadingEl = document.getElementById('loading-status');
     const stageEl = document.getElementById('stage-area');
+    const chartCanvas = document.getElementById('evap-chart');
+    const chartCtx = chartCanvas.getContext('2d');
+
     const isSmallScreen = window.innerWidth <= 820 || ('ontouchstart' in window && window.innerWidth <= 950);
     if (isSmallScreen) {
       document.body.classList.add('mobile-mode');
@@ -2441,10 +2444,7 @@
       sunSlider.addEventListener('input', (e) => applySunIntensity(e.target.value));
       applySunIntensity(75);
 
-      // HUD Dashboard & Live Bar Graph
-      const chartCanvas = document.getElementById('evap-chart');
-      const chartCtx = chartCanvas.getContext('2d');
-
+      // Live Bar Graph Drawing Function
       function drawBarGraph() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = chartCanvas.clientWidth || 270;
